@@ -1,0 +1,46 @@
+<%- include("../../partials/head", { title: "Admin - New Banner" }) %>
+<main class="py-5 bg-light">
+  <div class="container" style="max-width: 840px;">
+    <a class="btn btn-link text-decoration-none letter-spacing-sm mb-3" href="/admin/banners">Back to banners</a>
+    <div class="card border-0 shadow-sm">
+      <div class="card-body p-4">
+        <p class="text-uppercase letter-spacing-sm text-muted mb-2">Create</p>
+        <h1 class="h4 mb-4">New hero banner</h1>
+        <form method="post" action="/admin/banners">
+          <div class="row g-4">
+            <div class="col-12">
+              <label class="form-label">Headline</label>
+              <input type="text" class="form-control" name="title" placeholder="Compelling headline" required />
+            </div>
+            <div class="col-12">
+              <label class="form-label">Subheadline</label>
+              <textarea class="form-control" name="subtitle" rows="2" placeholder="Optional supporting copy"></textarea>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">CTA text</label>
+              <input type="text" class="form-control" name="ctaText" placeholder="Shop now" />
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">CTA link</label>
+              <input type="url" class="form-control" name="ctaLink" placeholder="/collections or https://..." />
+            </div>
+            <div class="col-12">
+              <label class="form-label">Hero image URL</label>
+              <input type="url" class="form-control" name="imageUrl" placeholder="https://images..." required />
+              <div class="form-text">Use a 1600x900 image for best quality.</div>
+            </div>
+            <div class="col-md-4">
+              <label class="form-label">Display order</label>
+              <input type="number" class="form-control" name="order" min="1" placeholder="1" />
+            </div>
+            <div class="col-12 d-flex justify-content-end gap-3">
+              <a class="btn btn-outline-secondary text-uppercase letter-spacing-sm" href="/admin/banners">Cancel</a>
+              <button type="submit" class="btn btn-dark text-uppercase letter-spacing-sm">Save banner</button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</main>
+<%- include("../../partials/foot") %>

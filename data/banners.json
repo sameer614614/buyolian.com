@@ -1,0 +1,29 @@
+[
+  {
+    "id": "atelier-spotlight-1",
+    "title": "Signature scents, bottled in Karachi",
+    "subtitle": "Layer oud, amber and luminous florals crafted in micro-batches.",
+    "ctaText": "Shop collections",
+    "ctaLink": "/collections",
+    "imageUrl": "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=1600&q=80",
+    "order": 1
+  },
+  {
+    "id": "body-oils-spotlight-1",
+    "title": "Glowing body oils for celestial skin",
+    "subtitle": "Silken botanicals infused with shimmer and restorative oils.",
+    "ctaText": "Explore body oils",
+    "ctaLink": "/categories/glowing-body-oils",
+    "imageUrl": "https://images.unsplash.com/photo-1498843053639-170ff2122f35?auto=format&fit=crop&w=1600&q=80",
+    "order": 2
+  },
+  {
+    "id": "home-rituals-spotlight-1",
+    "title": "Set the mood with sanctuary candles",
+    "subtitle": "Atmospheric oud blends to transform every corner.",
+    "ctaText": "Browse home scents",
+    "ctaLink": "/categories/sanctuary-home",
+    "imageUrl": "https://images.unsplash.com/photo-1508009603885-50cf7c579365?auto=format&fit=crop&w=1600&q=80",
+    "order": 3
+  }
+]

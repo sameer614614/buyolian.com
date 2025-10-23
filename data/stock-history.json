@@ -1,0 +1,14 @@
+[
+  {
+    "id": "movement-1761247025964-a385c1",
+    "productId": "citrus-blossom",
+    "change": -1,
+    "reason": "order",
+    "meta": {
+      "orderId": "order-1761247025956",
+      "customer": "Robbin May"
+    },
+    "timestamp": "2025-10-23T19:17:05.964Z"
+  }
+]
+]

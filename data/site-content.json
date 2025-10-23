@@ -1,0 +1,22 @@
+{
+  "header": {
+    "brand": "Buyolian",
+    "announcement": "Complimentary delivery nationwide on orders above $75.",
+    "ctaText": "Shop Now",
+    "ctaLink": "/collections",
+    "cartLabel": "Cart"
+  },
+  "footer": {
+    "heading": "Buyolian",
+    "about": "Artisan fragrances inspired by timeless storytelling. Crafted in small batches for bold personalities.",
+    "support": [
+      { "label": "Refund policy", "href": "/refund-policy" },
+      { "label": "Terms & conditions", "href": "/terms" },
+      { "label": "Plan a consultation", "href": "/contact" }
+    ]
+  },
+  "policies": {
+    "terms": "These terms govern all purchases made through Buyolian. By placing an order you agree to the conditions outlined below.\n\nOrders & Acceptance\nOrders are confirmed via email or phone after submission. We reserve the right to decline or cancel any order prior to dispatch.\n\nPayment\nUntil online payments launch, all purchases are payable on delivery. Valid government-issued ID may be requested upon delivery.",
+    "refund": "We take pride in the quality of Buyolian creations. If your order arrives damaged or incorrect, contact us within 48 hours with supporting photos.\n\nEligibility\nClaims must be submitted within 48 hours of delivery.\n\nResolution\nDepending on the situation we offer replacements or store credit. Cash refunds are not available at this stage."
+  }
+}

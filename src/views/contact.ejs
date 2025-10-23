@@ -1,0 +1,72 @@
+<%- include("partials/head", { title: "Contact" }) %>
+<main class="py-5">
+  <div class="container">
+    <div class="row g-5">
+      <div class="col-lg-5">
+        <h1 class="h2 mb-4">Visit the Buyolian studio</h1>
+        <p class="text-secondary">
+          We welcome private scent consultations by appointment. Email or call to schedule a session and
+          explore the current collection in person.
+        </p>
+        <ul class="list-unstyled text-secondary">
+          <% if (settings?.addressLine1) { %>
+          <li class="mb-2">
+            <strong>Address:</strong>
+            <%= settings.addressLine1 %><% if (settings.addressLine2) { %>, <%= settings.addressLine2 %><% } %>
+          </li>
+          <% } %>
+          <% if (settings?.phone) { %>
+          <li class="mb-2">
+            <strong>Phone:</strong>
+            <a class="text-secondary text-decoration-none" href="tel:<%= settings.phone.replace(/[^+\d]/g, '') %>"><%= settings.phone %></a>
+          </li>
+          <% } %>
+          <% if (settings?.email) { %>
+          <li class="mb-0">
+            <strong>Email:</strong>
+            <a class="text-secondary text-decoration-none" href="mailto:<%= settings.email %>"><%= settings.email %></a>
+          </li>
+          <% } %>
+        </ul>
+        <% if (settings?.hours) { %>
+        <div class="mt-4">
+          <p class="text-uppercase letter-spacing-sm text-muted mb-2">Hours</p>
+          <p class="text-secondary mb-0"><%= settings.hours %></p>
+        </div>
+        <% } %>
+      </div>
+      <div class="col-lg-7">
+        <div class="card border-0 shadow-sm">
+          <div class="card-body p-4">
+            <h2 class="h4 mb-3">Send us a note</h2>
+            <form>
+              <div class="row g-3">
+                <div class="col-md-6">
+                  <label class="form-label">Name</label>
+                  <input type="text" class="form-control" placeholder="Your name" />
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label">Email</label>
+                  <input type="email" class="form-control" placeholder="you@email.com" />
+                </div>
+                <div class="col-12">
+                  <label class="form-label">Message</label>
+                  <textarea class="form-control" rows="4" placeholder="Tell us how we can help"></textarea>
+                </div>
+                <div class="col-12">
+                  <button type="button" class="btn btn-dark text-uppercase letter-spacing-sm">
+                    Submit
+                  </button>
+                  <p class="text-muted small mt-2 mb-0">
+                    We reply within 24 hours. No spam - we respect your inbox.
+                  </p>
+                </div>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+<%- include("partials/foot") %>

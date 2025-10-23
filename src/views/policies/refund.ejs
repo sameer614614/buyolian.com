@@ -1,0 +1,21 @@
+<%- include("../partials/head", { title: "Refund Policy" }) %>
+<main class="py-5">
+  <div class="container" style="max-width: 900px;">
+    <h1 class="display-6 mb-4">Refund & Return Policy</h1>
+    <% const refundContent = (siteContent?.policies?.refund || "").trim(); %>
+    <% if (refundContent) { %>
+    <% const paragraphs = refundContent.split(/\r?\n\r?\n/); %>
+    <% paragraphs.forEach((paragraph) => { %>
+    <p class="text-secondary">
+      <%- paragraph.trim().split(/\r?\n/).map((line) => line.trim()).join("<br />") %>
+    </p>
+    <% }); %>
+    <% } else { %>
+    <p class="text-secondary">
+      Refund policy details will be published soon. Contact
+      <a href="mailto:<%= settings?.email %>"><%= settings?.email %></a> for support.
+    </p>
+    <% } %>
+  </div>
+</main>
+<%- include("../partials/foot") %>

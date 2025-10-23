@@ -1,0 +1,38 @@
+<%- include("../../partials/head", { title: "Admin - New Category" }) %>
+<main class="py-5 bg-light">
+  <div class="container" style="max-width: 840px;">
+    <a class="btn btn-link text-decoration-none letter-spacing-sm mb-3" href="/admin/categories">Back to categories</a>
+    <div class="card border-0 shadow-sm">
+      <div class="card-body p-4">
+        <p class="text-uppercase letter-spacing-sm text-muted mb-2">Create</p>
+        <h1 class="h4 mb-4">New category</h1>
+        <form method="post" action="/admin/categories">
+          <div class="row g-4">
+            <div class="col-md-6">
+              <label class="form-label">Name</label>
+              <input type="text" class="form-control" name="name" placeholder="Signature Perfumes" required />
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Tagline</label>
+              <input type="text" class="form-control" name="tagline" placeholder="What makes this category special" />
+            </div>
+            <div class="col-12">
+              <label class="form-label">Description</label>
+              <textarea class="form-control" name="description" rows="3" placeholder="Short overview that appears on the storefront"></textarea>
+            </div>
+            <div class="col-12">
+              <label class="form-label">Hero image URL</label>
+              <input type="url" class="form-control" name="heroImage" placeholder="https://images..." />
+              <div class="form-text">Landscape image used across the site. Use 1200x800 for best results.</div>
+            </div>
+            <div class="col-12 d-flex justify-content-end gap-3">
+              <a class="btn btn-outline-secondary text-uppercase letter-spacing-sm" href="/admin/categories">Cancel</a>
+              <button type="submit" class="btn btn-dark text-uppercase letter-spacing-sm">Save category</button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</main>
+<%- include("../../partials/foot") %>

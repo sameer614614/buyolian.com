@@ -1,0 +1,104 @@
+[
+  {
+    "stock": 44,
+    "sold": 19,
+    "id": "amber-oud",
+    "name": "Amber Oud",
+    "tagline": "Warm, resinous and luxurious.",
+    "price": 54.99,
+    "categoryId": "signature-perfumes",
+    "imageUrl": "https://images.unsplash.com/photo-1524592094714-0f0654e20314?auto=format&fit=crop&w=600&q=80",
+    "description": "A rich oriental fragrance blending smoky oud with golden amber, spice accords and a hint of vanilla.",
+    "notes": [
+      "Oud Wood",
+      "Amber Resin",
+      "Vanilla Bean"
+    ],
+    "isFeatured": true
+  },
+  {
+    "stock": 59,
+    "sold": 23,
+    "id": "citrus-blossom",
+    "name": "Citrus Blossom",
+    "tagline": "Bright, floral, sunlit.",
+    "price": 42,
+    "categoryId": "signature-perfumes",
+    "imageUrl": "https://images.unsplash.com/photo-1509420316987-d27a10b6fc57?auto=format&fit=crop&w=600&q=80",
+    "description": "Sparkling citrus balanced with white jasmine petals and soft musk for an uplifting daytime scent.",
+    "notes": [
+      "Blood Orange",
+      "Jasmine",
+      "White Musk"
+    ],
+    "isFeatured": true
+  },
+  {
+    "stock": 38,
+    "sold": 9,
+    "id": "velvet-oud-body-oil",
+    "name": "Velvet Oud Body Oil",
+    "tagline": "Silky oud-infused nourishment.",
+    "price": 32.5,
+    "categoryId": "glowing-body-oils",
+    "imageUrl": "https://images.unsplash.com/photo-1612810806695-30ba0bb662c8?auto=format&fit=crop&w=600&q=80",
+    "description": "Lightweight body oil infused with precious oud essence, softening botanicals and shimmer.",
+    "notes": [
+      "Oud Essence",
+      "Argan Oil",
+      "Rose"
+    ],
+    "isFeatured": false
+  },
+  {
+    "stock": 40,
+    "sold": 14,
+    "id": "midnight-saffron",
+    "name": "Midnight Saffron",
+    "tagline": "Ambered spice that glows after dark.",
+    "price": 68,
+    "categoryId": "signature-perfumes",
+    "imageUrl": "https://images.unsplash.com/photo-1600185365483-26d7a4cc7519?auto=format&fit=crop&w=600&q=80",
+    "description": "A hypnotic blend of Kashmiri saffron, velvet plum and smoky labdanum draped over creamy sandalwood.",
+    "notes": [
+      "Saffron",
+      "Plum",
+      "Sandalwood"
+    ],
+    "isFeatured": false
+  },
+  {
+    "stock": 55,
+    "sold": 11,
+    "id": "rose-quartz-elixir",
+    "name": "Rose Quartz Elixir",
+    "tagline": "Botanical oil for dew-lit skin.",
+    "price": 36,
+    "categoryId": "glowing-body-oils",
+    "imageUrl": "https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?auto=format&fit=crop&w=600&q=80",
+    "description": "A luminizing body treatment with crushed rose quartz, Moroccan rose and brightening neroli to awaken the senses.",
+    "notes": [
+      "Rose Quartz",
+      "Damask Rose",
+      "Neroli"
+    ],
+    "isFeatured": false
+  },
+  {
+    "stock": 29,
+    "sold": 18,
+    "id": "oud-ember-candle",
+    "name": "Oud Ember Candle",
+    "tagline": "Atmospheric incense for the home.",
+    "price": 44,
+    "categoryId": "sanctuary-home",
+    "imageUrl": "https://images.unsplash.com/photo-1517686469429-8bdb88b9f907?auto=format&fit=crop&w=600&q=80",
+    "description": "Hand-poured soy candle saturating spaces with smoky oud, resinous labdanum and glowing amber embers.",
+    "notes": [
+      "Oud",
+      "Labdanum",
+      "Amber"
+    ],
+    "isFeatured": true
+  }
+]

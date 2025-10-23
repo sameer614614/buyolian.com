@@ -1,0 +1,80 @@
+<%- include("../../partials/head", { title: "Admin - Banners" }) %>
+<main class="py-5 bg-light">
+  <div class="container">
+    <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-4">
+      <div>
+        <p class="text-uppercase letter-spacing-sm text-muted mb-2">Admin</p>
+        <h1 class="h3 mb-0">Homepage banners</h1>
+        <p class="text-secondary small mb-0">Control the hero slider order, imagery, and calls to action.</p>
+      </div>
+      <a class="btn btn-dark text-uppercase letter-spacing-sm" href="/admin/banners/new">Add banner</a>
+    </div>
+    <div class="card border-0 shadow-sm">
+      <div class="table-responsive">
+        <table class="table align-middle mb-0">
+          <thead class="table-light">
+            <tr>
+              <th scope="col">Banner</th>
+              <th scope="col" class="d-none d-md-table-cell">Subtitle</th>
+              <th scope="col" class="d-none d-lg-table-cell">CTA</th>
+              <th scope="col" class="text-end">Order</th>
+              <th scope="col" class="text-end">Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <% if (!banners.length) { %>
+            <tr>
+              <td colspan="5" class="text-center py-4 text-muted">No banners yet. Add one to enable the hero slider.</td>
+            </tr>
+            <% } %>
+            <% banners.forEach((banner, index) => { %>
+            <tr>
+              <td>
+                <div class="d-flex align-items-center gap-3">
+                  <div
+                    class="rounded"
+                    style="
+                      width: 72px;
+                      height: 72px;
+                      background-image: url('<%= banner.imageUrl %>');
+                      background-size: cover;
+                      background-position: center;
+                    "
+                  ></div>
+                  <div>
+                    <div class="fw-semibold"><%= banner.title %></div>
+                    <div class="text-muted small">ID: <%= banner.id %></div>
+                  </div>
+                </div>
+              </td>
+              <td class="d-none d-md-table-cell text-muted"><%= banner.subtitle %></td>
+              <td class="d-none d-lg-table-cell text-muted">
+                <% if (banner.ctaText) { %>
+                <span class="badge text-bg-light text-dark"><%= banner.ctaText %></span>
+                <% } %>
+              </td>
+              <td class="text-end"><%= banner.order ?? index + 1 %></td>
+              <td class="text-end">
+                <div class="d-inline-flex gap-2">
+                  <a class="btn btn-sm btn-outline-dark letter-spacing-sm text-uppercase" href="/admin/banners/<%= banner.id %>/edit"
+                    >Edit</a
+                  >
+                  <form
+                    method="post"
+                    action="/admin/banners/<%= banner.id %>?_method=DELETE"
+                    onsubmit="return confirm('Delete this banner?');"
+                  >
+                    <input type="hidden" name="_method" value="DELETE" />
+                    <button type="submit" class="btn btn-sm btn-outline-danger letter-spacing-sm text-uppercase">Delete</button>
+                  </form>
+                </div>
+              </td>
+            </tr>
+            <% }) %>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</main>
+<%- include("../../partials/foot") %>

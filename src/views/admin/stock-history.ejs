@@ -1,0 +1,85 @@
+<%- include("../partials/head", { title: "Admin - Stock History" }) %>
+<main class="py-5 bg-light">
+  <div class="container">
+    <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-4">
+      <div>
+        <p class="text-uppercase letter-spacing-sm text-muted mb-2">Admin</p>
+        <h1 class="h3 mb-0">Stock movements</h1>
+        <p class="text-secondary small mb-0">Track every inventory adjustment, whether manual or triggered by orders.</p>
+      </div>
+      <a class="btn btn-outline-dark text-uppercase letter-spacing-sm" href="/admin/products">Back to products</a>
+    </div>
+    <div class="card border-0 shadow-sm mb-4">
+      <div class="card-body">
+        <form class="row g-3 align-items-end" method="get" action="/admin/stock-history">
+          <div class="col-md-6">
+            <label class="form-label">Filter by product</label>
+            <select class="form-select" name="product">
+              <option value="">All products</option>
+              <% products.forEach((product) => { %>
+              <option value="<%= product.id %>" <%= productFilter === product.id ? "selected" : "" %>>
+                <%= product.name %>
+              </option>
+              <% }); %>
+            </select>
+          </div>
+          <div class="col-md-3">
+            <button type="submit" class="btn btn-dark w-100 text-uppercase letter-spacing-sm">Apply</button>
+          </div>
+        </form>
+      </div>
+    </div>
+    <div class="card border-0 shadow-sm">
+      <div class="table-responsive">
+        <table class="table align-middle mb-0">
+          <thead class="table-light">
+            <tr>
+              <th scope="col">Product</th>
+              <th scope="col">Change</th>
+              <th scope="col" class="d-none d-lg-table-cell">Reason</th>
+              <th scope="col" class="d-none d-lg-table-cell">Meta</th>
+              <th scope="col" class="text-end">Date</th>
+            </tr>
+          </thead>
+          <tbody>
+            <% if (!history.length) { %>
+            <tr>
+              <td colspan="5" class="text-center py-4 text-muted">No stock movements recorded yet.</td>
+            </tr>
+            <% } %>
+            <% history.forEach((entry) => { %>
+            <% const product = products.find((item) => item.id === entry.productId); %>
+            <tr>
+              <td>
+                <div class="fw-semibold"><%= product ? product.name : entry.productId %></div>
+                <div class="text-muted small">ID: <%= entry.productId %></div>
+              </td>
+              <td>
+                <% if (entry.change >= 0) { %>
+                <span class="badge text-bg-success">+<%= entry.change %></span>
+                <% } else { %>
+                <span class="badge text-bg-danger"><%= entry.change %></span>
+                <% } %>
+              </td>
+              <td class="d-none d-lg-table-cell text-capitalize"><%= entry.reason.replace("-", " ") %></td>
+              <td class="d-none d-lg-table-cell text-muted small">
+                <% if (entry.meta && entry.meta.orderId) { %>
+                Order: <a href="/admin/orders"><%= entry.meta.orderId %></a><br />
+                <% } %>
+                <% if (entry.meta && entry.meta.customer) { %>
+                Customer: <%= entry.meta.customer %>
+                <% } %>
+                <% if (entry.meta && entry.meta.adminAction) { %>
+                Manual adjustment
+                <% } %>
+              </td>
+              <td class="text-end text-muted small"><%= new Date(entry.timestamp).toLocaleString() %></td>
+            </tr>
+            <% }); %>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</main>
+<%- include("../partials/foot") %>

@@ -1,0 +1,21 @@
+<%- include("../partials/head", { title: "Terms & Conditions" }) %>
+<main class="py-5">
+  <div class="container" style="max-width: 900px;">
+    <h1 class="display-6 mb-4">Terms & Conditions</h1>
+    <% const termsContent = (siteContent?.policies?.terms || "").trim(); %>
+    <% if (termsContent) { %>
+    <% const paragraphs = termsContent.split(/\r?\n\r?\n/); %>
+    <% paragraphs.forEach((paragraph) => { %>
+    <p class="text-secondary">
+      <%- paragraph.trim().split(/\r?\n/).map((line) => line.trim()).join("<br />") %>
+    </p>
+    <% }); %>
+    <% } else { %>
+    <p class="text-secondary">
+      Terms & conditions will be published soon. Contact
+      <a href="mailto:<%= settings?.email %>"><%= settings?.email %></a> for immediate assistance.
+    </p>
+    <% } %>
+  </div>
+</main>
+<%- include("../partials/foot") %>

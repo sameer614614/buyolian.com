@@ -1,0 +1,95 @@
+<%- include("../partials/head", { title: "Admin - Products" }) %>
+<main class="py-5 bg-light">
+  <div class="container">
+    <div class="d-flex flex-column gap-3 mb-4">
+      <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3">
+        <div>
+          <p class="text-uppercase letter-spacing-sm text-muted mb-2">Admin</p>
+          <h1 class="h3 mb-0">Product catalogue</h1>
+        </div>
+        <div class="d-flex flex-wrap gap-2">
+          <a class="btn btn-outline-dark text-uppercase letter-spacing-sm" href="/admin/categories">Manage categories</a>
+          <a class="btn btn-outline-dark text-uppercase letter-spacing-sm" href="/admin/orders">View orders</a>
+          <a class="btn btn-outline-dark text-uppercase letter-spacing-sm" href="/admin/stock-history">Stock history</a>
+          <a class="btn btn-outline-dark text-uppercase letter-spacing-sm" href="/admin/banners">Edit banners</a>
+          <a class="btn btn-outline-dark text-uppercase letter-spacing-sm" href="/admin/content">Site content</a>
+          <a class="btn btn-outline-dark text-uppercase letter-spacing-sm" href="/admin/settings">Store settings</a>
+          <a class="btn btn-dark text-uppercase letter-spacing-sm" href="/admin/products/new">Add product</a>
+        </div>
+      </div>
+      <% if (!categories.length) { %>
+      <div class="alert alert-warning border-0 shadow-sm" role="alert">
+        Create a category before adding products so shoppers can browse by collection.
+      </div>
+      <% } %>
+    </div>
+    <div class="card border-0 shadow-sm">
+      <div class="table-responsive">
+        <table class="table align-middle mb-0">
+          <thead class="table-light">
+            <tr>
+              <th scope="col">Product</th>
+              <th scope="col">Category</th>
+              <th scope="col" class="text-end">Price</th>
+              <th scope="col" class="text-center">Stock</th>
+              <th scope="col" class="text-center">Sold</th>
+              <th scope="col" class="text-center">Featured</th>
+              <th scope="col" class="text-end">Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <% if (!products.length) { %>
+            <tr>
+              <td colspan="7" class="text-center py-4 text-muted">No products yet. Add your first product.</td>
+            </tr>
+            <% } %>
+            <% products.forEach((product) => { %>
+            <tr>
+              <td>
+                <div class="d-flex align-items-center gap-3">
+                  <img src="<%= product.imageUrl %>" alt="<%= product.name %>" class="rounded" width="56" height="56" />
+                  <div>
+                    <div class="fw-semibold"><%= product.name %></div>
+                    <div class="text-muted small"><%= product.tagline %></div>
+                  </div>
+                </div>
+              </td>
+              <td class="text-muted">
+                <%= categoryLookup[product.categoryId] ? categoryLookup[product.categoryId].name : "Unassigned" %>
+              </td>
+              <td class="text-end fw-semibold">$<%= product.price.toFixed(2) %></td>
+              <td class="text-center">
+                <% if (product.stock <= 5) { %>
+                <span class="badge text-bg-danger"><%= product.stock %></span>
+                <% } else { %>
+                <span class="badge text-bg-light text-dark"><%= product.stock %></span>
+                <% } %>
+              </td>
+              <td class="text-center">
+                <span class="badge text-bg-secondary"><%= product.sold %></span>
+              </td>
+              <td class="text-center">
+                <% if (product.isFeatured) { %>
+                <span class="badge text-bg-dark">Yes</span>
+                <% } else { %>
+                <span class="badge text-bg-light text-dark">No</span>
+                <% } %>
+              </td>
+              <td class="text-end">
+                <div class="d-inline-flex gap-2">
+                  <a class="btn btn-sm btn-outline-dark letter-spacing-sm text-uppercase" href="/admin/products/<%= product.id %>/edit">Edit</a>
+                  <form method="post" action="/admin/products/<%= product.id %>?_method=DELETE" onsubmit="return confirm('Remove this product?');">
+                    <input type="hidden" name="_method" value="DELETE" />
+                    <button type="submit" class="btn btn-sm btn-outline-danger letter-spacing-sm text-uppercase">Delete</button>
+                  </form>
+                </div>
+              </td>
+            </tr>
+            <% }) %>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</main>
+<%- include("../partials/foot") %>

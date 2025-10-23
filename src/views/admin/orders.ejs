@@ -1,0 +1,67 @@
+<%- include("../partials/head", { title: "Admin - Orders" }) %>
+<main class="py-5 bg-light">
+  <div class="container">
+    <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-4">
+      <div>
+        <p class="text-uppercase letter-spacing-sm text-muted mb-2">Admin</p>
+        <h1 class="h3 mb-0">Customer orders</h1>
+        <p class="text-secondary small mb-0">
+          Review latest purchases. Update status manually after fulfilment.
+        </p>
+      </div>
+      <a class="btn btn-outline-dark text-uppercase letter-spacing-sm" href="/admin/products">Back to products</a>
+    </div>
+    <div class="card border-0 shadow-sm">
+      <div class="table-responsive">
+        <table class="table align-middle mb-0">
+          <thead class="table-light">
+            <tr>
+              <th scope="col">Order</th>
+              <th scope="col">Customer</th>
+              <th scope="col" class="d-none d-lg-table-cell">Line items</th>
+              <th scope="col" class="text-center">Units</th>
+              <th scope="col" class="text-end">Total</th>
+              <th scope="col" class="text-end">Placed</th>
+            </tr>
+          </thead>
+          <tbody>
+            <% if (!orders.length) { %>
+            <tr>
+              <td colspan="6" class="text-center py-4 text-muted">No orders yet. Customers will appear here after checkout.</td>
+            </tr>
+            <% } %>
+            <% orders.forEach((order) => { %>
+            <tr>
+              <td>
+                <div class="fw-semibold"><%= order.id %></div>
+                <span class="badge text-bg-dark text-uppercase letter-spacing-sm"><%= order.status %></span>
+              </td>
+              <td>
+                <div class="fw-semibold"><%= order.customer.name %></div>
+                <div class="text-muted small"><%= order.customer.email %></div>
+                <div class="text-muted small"><%= order.customer.phone %></div>
+              </td>
+              <td class="d-none d-lg-table-cell">
+                <ul class="list-unstyled small mb-0">
+                  <% order.items.forEach((item) => { %>
+                  <li class="mb-1">
+                    <span class="fw-semibold"><%= item.quantity %>&times; <%= item.name %></span>
+                    <span class="text-muted">($<%= item.price.toFixed(2) %>)</span>
+                  </li>
+                  <% }) %>
+                </ul>
+              </td>
+              <td class="text-center fw-semibold">
+                <%= order.items.reduce((sum, item) => sum + Number(item.quantity || 0), 0) %>
+              </td>
+              <td class="text-end fw-semibold">$<%= order.total.toFixed(2) %></td>
+              <td class="text-end text-muted small"><%= new Date(order.createdAt).toLocaleString() %></td>
+            </tr>
+            <% }) %>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</main>
+<%- include("../partials/foot") %>

@@ -1,0 +1,250 @@
+<%- include("partials/head", { title: "Home" }) %>
+<main>
+  <% if (banners.length) { %>
+  <section class="hero-slider position-relative">
+    <div class="hero-slider__viewport" data-hero-slider>
+      <% banners.forEach((banner, index) => { %>
+      <article
+        class="hero-slide <%= index === 0 ? 'is-active' : '' %>"
+        data-hero-slide
+        style="background-image: url('<%= banner.imageUrl %>');"
+      >
+        <div class="hero-slide__overlay"></div>
+        <div class="container h-100">
+          <div class="hero-slide__content reveal">
+            <p class="text-uppercase letter-spacing-sm text-white-50 mb-3">Buyolian</p>
+            <h1 class="display-4 fw-semibold text-white mb-3"><%= banner.title %></h1>
+            <% if (banner.subtitle) { %>
+            <p class="lead text-white-50 mb-4"><%= banner.subtitle %></p>
+            <% } %>
+            <div class="d-flex flex-wrap gap-3">
+              <% if (banner.ctaText && banner.ctaLink) { %>
+              <a class="btn btn-light btn-lg text-uppercase letter-spacing-sm" href="<%= banner.ctaLink %>">
+                <%= banner.ctaText %>
+              </a>
+              <% } %>
+              <a class="btn btn-outline-light btn-lg text-uppercase letter-spacing-sm" href="/contact">
+                Visit studio
+              </a>
+            </div>
+          </div>
+        </div>
+      </article>
+      <% }) %>
+    </div>
+    <div class="hero-slider__controls container">
+      <button class="hero-slider__control" type="button" aria-label="Previous slide" data-hero-prev>&larr;</button>
+      <div class="hero-slider__dots" role="tablist">
+        <% banners.forEach((banner, index) => { %>
+        <button
+          class="hero-slider__dot <%= index === 0 ? 'is-active' : '' %>"
+          type="button"
+          aria-label="Slide <%= index + 1 %>"
+          data-hero-dot="<%= index %>"
+        ></button>
+        <% }) %>
+      </div>
+      <button class="hero-slider__control" type="button" aria-label="Next slide" data-hero-next>&rarr;</button>
+    </div>
+  </section>
+  <% } else { %>
+  <section class="hero position-relative overflow-hidden">
+    <div class="container py-5">
+      <div class="row align-items-center">
+        <div class="col-lg-7">
+          <p class="text-uppercase letter-spacing-sm text-muted mb-3 reveal">Buyolian</p>
+          <h1 class="display-4 fw-semibold mb-3 reveal">
+            Scents designed to move with every moment
+          </h1>
+          <p class="lead text-secondary mb-4 reveal">
+            Layer oud-rich parfums and silken body oils to create a fragrance wardrobe that evolves from day to night.
+            Hand-poured in Karachi in limited runs.
+          </p>
+          <div class="d-flex flex-wrap gap-3 reveal">
+            <a class="btn btn-dark btn-lg text-uppercase letter-spacing-sm" href="/collections">Shop collections</a>
+            <a class="btn btn-outline-dark btn-lg text-uppercase letter-spacing-sm" href="/contact">Book a scent session</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <% } %>
+
+  <section class="py-5 bg-light">
+    <div class="container">
+      <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+          <p class="text-uppercase letter-spacing-sm text-muted mb-2 reveal">Featured</p>
+          <h2 class="h3 mb-0 reveal">Bestsellers this week</h2>
+        </div>
+        <a class="btn btn-link text-decoration-none letter-spacing-sm reveal" href="/collections">
+          View all ->
+        </a>
+      </div>
+      <div class="featured-scroller">
+        <% featured.forEach((product) => { %>
+        <article class="card border-0 shadow-sm flex-shrink-0 reveal" style="width: 320px;">
+          <div class="ratio ratio-3x4 overflow-hidden rounded-top">
+            <img src="<%= product.imageUrl %>" class="object-fit-cover" alt="<%= product.name %>" />
+          </div>
+          <div class="card-body d-flex flex-column">
+            <p class="text-uppercase letter-spacing-sm text-muted small mb-2">
+              <%= categoryLookup[product.categoryId] ? categoryLookup[product.categoryId].name : "Unassigned" %>
+            </p>
+            <h3 class="h5 mb-1"><%= product.name %></h3>
+            <p class="text-muted small mb-3"><%= product.tagline %></p>
+            <div class="d-flex justify-content-between align-items-center mt-auto gap-2">
+              <div>
+                <span class="fw-semibold">$<%= product.price.toFixed(2) %></span>
+                <div class="text-muted small">
+                  In stock: <%= Number.isFinite(product.stock) ? product.stock : "" %>
+                </div>
+              </div>
+              <div class="d-flex gap-2">
+                <button
+                  type="button"
+                  class="btn btn-dark btn-sm text-uppercase letter-spacing-sm"
+                  data-add-to-cart
+                  data-product-id="<%= product.id %>"
+                  data-product-name="<%= product.name %>"
+                  data-product-price="<%= product.price %>"
+                  data-product-image="<%= product.imageUrl %>"
+                >
+                  Add
+                </button>
+                <a class="btn btn-outline-dark btn-sm text-uppercase letter-spacing-sm" href="/products/<%= product.id %>">
+                  View
+                </a>
+              </div>
+            </div>
+          </div>
+        </article>
+        <% }) %>
+        <% if (!featured.length) { %>
+        <div class="card border-0 shadow-sm flex-shrink-0 reveal p-4 d-flex align-items-center justify-content-center text-muted">
+          Add featured products from the admin panel to populate this carousel.
+        </div>
+        <% } %>
+      </div>
+    </div>
+  </section>
+
+  <% if (categorySections.length) { %>
+  <section class="py-5">
+    <div class="container">
+      <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+          <p class="text-uppercase letter-spacing-sm text-muted mb-2 reveal">Shop by story</p>
+          <h2 class="h3 mb-0 reveal">Explore our core collections</h2>
+        </div>
+        <a class="btn btn-outline-dark text-uppercase letter-spacing-sm reveal" href="/collections">All products</a>
+      </div>
+      <div class="row g-4">
+        <% categorySections.slice(0, 3).forEach((section) => { %>
+        <div class="col-lg-4 col-md-6">
+          <article class="category-card rounded-4 overflow-hidden shadow-sm position-relative reveal" style="min-height: 360px;">
+            <img class="object-fit-cover category-card__image" src="<%= section.heroImage %>" alt="<%= section.name %>" />
+            <div class="category-card__overlay"></div>
+            <div class="category-card__content">
+              <p class="text-uppercase letter-spacing-sm text-muted mb-2">Collection</p>
+              <h2 class="h4 text-white mb-2"><%= section.name %></h2>
+              <p class="text-white-50 mb-4"><%= section.tagline %></p>
+              <a class="btn btn-light btn-sm text-uppercase letter-spacing-sm" href="/categories/<%= section.id %>">
+                Shop <%= section.products.length %> items
+              </a>
+            </div>
+          </article>
+        </div>
+        <% }) %>
+      </div>
+    </div>
+  </section>
+  <% } %>
+
+  <% if (categorySections.length) { %>
+  <section class="py-5 bg-light">
+    <div class="container">
+      <p class="text-uppercase letter-spacing-sm text-muted mb-2 reveal">From every collection</p>
+      <h2 class="h3 mb-4 reveal">Our curators' picks</h2>
+      <div class="row g-4">
+        <% categorySections.forEach((section) => { %>
+        <% section.products.slice(0, 3).forEach((product) => { %>
+        <div class="col-md-6 col-xl-4">
+          <article class="card h-100 border-0 shadow-sm reveal">
+            <div class="ratio ratio-3x4 overflow-hidden rounded-top">
+              <img class="object-fit-cover" src="<%= product.imageUrl %>" alt="<%= product.name %>" />
+            </div>
+            <div class="card-body d-flex flex-column">
+              <p class="text-uppercase letter-spacing-sm text-muted small mb-2"><%= section.name %></p>
+              <h3 class="h5 mb-1"><%= product.name %></h3>
+              <p class="text-muted small flex-grow-1 mb-3"><%= product.tagline %></p>
+              <div class="d-flex justify-content-between align-items-center mt-auto gap-2">
+                <div>
+                  <span class="fw-semibold">$<%= product.price.toFixed(2) %></span>
+                  <div class="text-muted small">
+                    In stock: <%= Number.isFinite(product.stock) ? product.stock : "-" %>
+                  </div>
+                </div>
+                <div class="d-flex gap-2">
+                  <button
+                    type="button"
+                    class="btn btn-dark btn-sm text-uppercase letter-spacing-sm"
+                    data-add-to-cart
+                    data-product-id="<%= product.id %>"
+                    data-product-name="<%= product.name %>"
+                    data-product-price="<%= product.price %>"
+                    data-product-image="<%= product.imageUrl %>"
+                  >
+                    Add
+                  </button>
+                  <a class="btn btn-outline-dark btn-sm text-uppercase letter-spacing-sm" href="/products/<%= product.id %>">
+                    View
+                  </a>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+        <% }) %>
+        <% if (!section.products.length) { %>
+        <div class="col-12">
+          <div class="alert alert-light border-dashed text-center py-4 mb-0">
+            <p class="mb-0 text-muted">No products in the <%= section.name %> collection yet.</p>
+          </div>
+        </div>
+        <% } %>
+        <% }) %>
+      </div>
+    </div>
+  </section>
+  <% } %>
+
+  <section class="py-5 bg-dark text-white">
+    <div class="container">
+      <div class="row g-4 align-items-center">
+        <div class="col-lg-6">
+          <img
+            class="img-fluid rounded-4 shadow-lg reveal"
+            src="https://images.unsplash.com/photo-1515377905703-c4788e51af15?auto=format&fit=crop&w=900&q=80"
+            alt="Atelier bench"
+          />
+        </div>
+        <div class="col-lg-6">
+          <p class="text-uppercase letter-spacing-sm text-white-50 mb-2 reveal">The atelier</p>
+          <h2 class="h3 mb-3 reveal">Craft begins with story</h2>
+          <p class="text-white-50 reveal">
+            Every Buyolian creation is composed in micro-batches, blended and bottled in our Karachi studio. We source
+            sustainable extracts and rare essences that unfold in layers, capturing memories of places, people and
+            poetry.
+          </p>
+          <ul class="list-unstyled text-white-50 reveal">
+            <li class="mb-2">- Ethically sourced absolutes and essential oils</li>
+            <li class="mb-2">- Long-lasting eau de parfum concentration</li>
+            <li class="mb-0">- Hand-finished packaging, ready for gifting</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+<%- include("partials/foot") %>

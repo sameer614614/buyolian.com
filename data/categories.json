@@ -1,0 +1,23 @@
+[
+  {
+    "id": "signature-perfumes",
+    "name": "Signature Perfumes",
+    "tagline": "Long-wear extrait compositions that linger beautifully.",
+    "description": "Modern parfum profiles layered with rare oud, luminous florals and nuanced musks balanced for all-day wear.",
+    "heroImage": "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=1200&q=80"
+  },
+  {
+    "id": "glowing-body-oils",
+    "name": "Glowing Body Oils",
+    "tagline": "Silken botanicals infused with shimmer and restorative oils.",
+    "description": "Whipped oils that nourish skin with lightweight hydration, delivering a radiant sheen and perfumed trail.",
+    "heroImage": "https://images.unsplash.com/photo-1522046786421-54980ffadea3?auto=format&fit=crop&w=1200&q=80"
+  },
+  {
+    "id": "sanctuary-home",
+    "name": "Sanctuary Home",
+    "tagline": "Atmospheric blends to softly scent every corner.",
+    "description": "Layered candles and room mists featuring woods, spices and botanicals crafted to reset the ambience instantly.",
+    "heroImage": "https://images.unsplash.com/photo-1489269637500-aa0e75768394?auto=format&fit=crop&w=1200&q=80"
+  }
+]

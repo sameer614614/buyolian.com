@@ -1,0 +1,96 @@
+<%- include("partials/head", { title: product.name }) %>
+<main class="py-5">
+  <div class="container">
+    <div class="row g-5">
+      <div class="col-lg-6">
+        <div class="ratio ratio-3x4 rounded-4 overflow-hidden shadow-sm">
+          <img class="object-fit-cover" src="<%= product.imageUrl %>" alt="<%= product.name %>" />
+        </div>
+      </div>
+      <div class="col-lg-6">
+        <p class="text-uppercase letter-spacing-sm text-muted mb-2">
+          <%= category ? category.name : "Unassigned" %>
+        </p>
+        <h1 class="display-6 fw-semibold mb-3"><%= product.name %></h1>
+        <p class="lead text-secondary mb-4"><%= product.description %></p>
+        <p class="h4">$<%= product.price.toFixed(2) %></p>
+        <p class="text-muted small">In stock: <%= Number.isFinite(product.stock) ? product.stock : "-" %> &middot; Sold: <%= Number.isFinite(product.sold) ? product.sold : 0 %></p>
+        <div class="d-flex gap-3 mt-3">
+          <button
+            type="button"
+            class="btn btn-dark text-uppercase letter-spacing-sm"
+            data-add-to-cart
+            data-product-id="<%= product.id %>"
+            data-product-name="<%= product.name %>"
+            data-product-price="<%= product.price %>"
+            data-product-image="<%= product.imageUrl %>"
+          >
+            Add to cart
+          </button>
+          <a class="btn btn-outline-dark text-uppercase letter-spacing-sm" href="/cart">Go to cart</a>
+        </div>
+        <% if (product.notes && product.notes.length) { %>
+        <div class="mt-4">
+          <p class="text-uppercase letter-spacing-sm text-muted mb-2">Key Notes</p>
+          <ul class="list-inline">
+            <% product.notes.forEach((note) => { %>
+            <li class="list-inline-item badge text-bg-light text-dark px-3 py-2 me-2 mb-2"><%= note %></li>
+            <% }) %>
+          </ul>
+        </div>
+        <% } %>
+        <div class="alert alert-dark mt-4 mb-0 text-uppercase letter-spacing-sm" role="alert">
+          Complimentary nationwide delivery on orders above $75.
+        </div>
+      </div>
+    </div>
+    <% if (related.length) { %>
+    <section class="mt-5">
+      <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="h4 mb-0">You may also like</h2>
+        <a class="btn btn-link text-decoration-none letter-spacing-sm" href="/collections">View all -></a>
+      </div>
+      <div class="row g-4">
+        <% related.slice(0, 3).forEach((item) => { %>
+        <div class="col-md-4">
+          <article class="card h-100 border-0 shadow-sm">
+            <img class="card-img-top" src="<%= item.imageUrl %>" alt="<%= item.name %>" />
+            <div class="card-body">
+              <h3 class="h5 mb-1"><%= item.name %></h3>
+              <p class="text-muted small mb-2">
+                <%= categoryLookup[item.categoryId] ? categoryLookup[item.categoryId].name : "Unassigned" %>
+              </p>
+              <div class="d-flex justify-content-between align-items-center mt-3 gap-2">
+                <div>
+                  <span class="fw-semibold">$<%= item.price.toFixed(2) %></span>
+                  <div class="text-muted small">
+                    In stock: <%= Number.isFinite(item.stock) ? item.stock : "-" %>
+                  </div>
+                </div>
+                <div class="d-flex gap-2">
+                  <button
+                    type="button"
+                    class="btn btn-dark btn-sm text-uppercase letter-spacing-sm"
+                    data-add-to-cart
+                    data-product-id="<%= item.id %>"
+                    data-product-name="<%= item.name %>"
+                    data-product-price="<%= item.price %>"
+                    data-product-image="<%= item.imageUrl %>"
+                  >
+                    Add
+                  </button>
+                  <a class="btn btn-outline-dark btn-sm text-uppercase letter-spacing-sm" href="/products/<%= item.id %>">
+                    View
+                  </a>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+        <% }) %>
+      </div>
+    </section>
+    <% } %>
+  </div>
+</main>
+<%- include("partials/foot") %>
